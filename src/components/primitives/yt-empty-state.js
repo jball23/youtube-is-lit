@@ -1,6 +1,5 @@
 // @ts-check
 import { LitElement, html, css } from 'lit';
-import { property } from 'lit/decorators.js';
 
 /**
  * A centered empty state illustration with a heading and supporting text.
@@ -57,14 +56,18 @@ export class YtEmptyState extends LitElement {
     }
   `;
 
-  @property({ type: String })
-  variant = 'search';
+  static properties = {
+    variant:    { type: String },
+    heading:    { type: String },
+    subheading: { type: String },
+  };
 
-  @property({ type: String })
-  heading = '';
-
-  @property({ type: String })
-  subheading = '';
+  constructor() {
+    super();
+    this.variant = 'search';
+    this.heading = '';
+    this.subheading = '';
+  }
 
   render() {
     const defaultCopy = this.#getDefaultCopy();

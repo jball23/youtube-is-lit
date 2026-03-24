@@ -1,6 +1,5 @@
 // @ts-check
 import { LitElement, html, css } from 'lit';
-import { property } from 'lit/decorators.js';
 
 /**
  * Icon button that switches between light and dark theme.
@@ -56,8 +55,14 @@ export class YtThemeToggle extends LitElement {
     }
   `;
 
-  @property({ type: Boolean, attribute: 'is-dark-theme' })
-  isDarkTheme = false;
+  static properties = {
+    isDarkTheme: { type: Boolean, attribute: 'is-dark-theme' },
+  };
+
+  constructor() {
+    super();
+    this.isDarkTheme = false;
+  }
 
   render() {
     const actionLabel = this.isDarkTheme ? 'Switch to light mode' : 'Switch to dark mode';

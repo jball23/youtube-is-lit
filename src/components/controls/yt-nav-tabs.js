@@ -1,6 +1,5 @@
 // @ts-check
 import { LitElement, html, css } from 'lit';
-import { property } from 'lit/decorators.js';
 
 /**
  * @typedef {'search' | 'bookmarks'} TabId
@@ -104,11 +103,16 @@ export class YtNavTabs extends LitElement {
     }
   `;
 
-  @property({ type: String, attribute: 'active-tab' })
-  activeTab = 'search';
+  static properties = {
+    activeTab:     { type: String, attribute: 'active-tab' },
+    bookmarkCount: { type: Number, attribute: 'bookmark-count' },
+  };
 
-  @property({ type: Number, attribute: 'bookmark-count' })
-  bookmarkCount = 0;
+  constructor() {
+    super();
+    this.activeTab = 'search';
+    this.bookmarkCount = 0;
+  }
 
   /**
    * @typedef {{ id: TabId, label: string }} TabDefinition

@@ -1,6 +1,5 @@
 // @ts-check
 import { LitElement, html, css } from 'lit';
-import { property } from 'lit/decorators.js';
 
 /**
  * Renders N animated placeholder cards while content is loading.
@@ -114,11 +113,16 @@ export class YtLoadingSkeleton extends LitElement {
     .skeleton-list-item .skeleton-description-line-short { height: 12px; width: 60%; }
   `;
 
-  @property({ type: Number })
-  count = 6;
+  static properties = {
+    count:    { type: Number },
+    viewMode: { type: String, attribute: 'view-mode' },
+  };
 
-  @property({ type: String, attribute: 'view-mode' })
-  viewMode = 'grid';
+  constructor() {
+    super();
+    this.count = 6;
+    this.viewMode = 'grid';
+  }
 
   render() {
     return html`

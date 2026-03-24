@@ -1,6 +1,5 @@
 // @ts-check
 import { LitElement, html, css } from 'lit';
-import { property } from 'lit/decorators.js';
 
 /**
  * Displays an accessible error banner.
@@ -70,8 +69,14 @@ export class YtErrorMessage extends LitElement {
     }
   `;
 
-  @property({ type: String })
-  message = '';
+  static properties = {
+    message: { type: String },
+  };
+
+  constructor() {
+    super();
+    this.message = '';
+  }
 
   render() {
     if (!this.message) return html``;

@@ -1,6 +1,5 @@
 // @ts-check
 import { LitElement, html, css } from 'lit';
-import { property } from 'lit/decorators.js';
 import './yt-video-card.js';
 import './yt-video-list-item.js';
 import '../primitives/yt-empty-state.js';
@@ -40,21 +39,19 @@ export class YtVideoGrid extends LitElement {
     }
   `;
 
-  /**
-   * The videos to display. Each item must conform to {@link NormalizedVideo}.
-   *
-   * @type {NormalizedVideo[]}
-   */
-  @property({ type: Array })
-  videos = [];
+  static properties = {
+    videos:       { type: Array },
+    viewMode:     { type: String, attribute: 'view-mode' },
+    emptyVariant: { type: String, attribute: 'empty-variant' },
+  };
 
-  /** @type {string} */
-  @property({ type: String, attribute: 'view-mode' })
-  viewMode = 'grid';
-
-  /** @type {string} */
-  @property({ type: String, attribute: 'empty-variant' })
-  emptyVariant = 'search';
+  constructor() {
+    super();
+    /** @type {NormalizedVideo[]} */
+    this.videos = [];
+    this.viewMode = 'grid';
+    this.emptyVariant = 'search';
+  }
 
   render() {
     if (this.videos.length === 0) {

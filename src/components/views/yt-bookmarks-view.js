@@ -1,6 +1,5 @@
 // @ts-check
 import { LitElement, html, css } from 'lit';
-import { state } from 'lit/decorators.js';
 import { ContextConsumer } from '@lit/context';
 
 import { ViewMode } from '../../types/app.types.js';
@@ -99,8 +98,14 @@ export class YtBookmarksView extends LitElement {
   // Internal state
   // ---------------------------------------------------------------------------
 
-  @state()
-  _currentViewMode = ViewMode.GRID;
+  static properties = {
+    _currentViewMode: { state: true },
+  };
+
+  constructor() {
+    super();
+    this._currentViewMode = ViewMode.GRID;
+  }
 
   // ---------------------------------------------------------------------------
   // Context

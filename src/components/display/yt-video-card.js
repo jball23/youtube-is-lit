@@ -1,6 +1,5 @@
 // @ts-check
 import { LitElement, html, css } from 'lit';
-import { property } from 'lit/decorators.js';
 import '../primitives/yt-bookmark-button.js';
 
 /**
@@ -142,29 +141,28 @@ export class YtVideoCard extends LitElement {
     }
   `;
 
-  @property({ type: String, attribute: 'video-id' })
-  videoId = '';
+  static properties = {
+    videoId:      { type: String,  attribute: 'video-id' },
+    title:        { type: String },
+    description:  { type: String },
+    thumbnailUrl: { type: String,  attribute: 'thumbnail-url' },
+    channelTitle: { type: String,  attribute: 'channel-title' },
+    publishedAt:  { type: String,  attribute: 'published-at' },
+    commentCount: { type: String,  attribute: 'comment-count' },
+    isBookmarked: { type: Boolean, attribute: 'is-bookmarked' },
+  };
 
-  @property({ type: String })
-  title = '';
-
-  @property({ type: String })
-  description = '';
-
-  @property({ type: String, attribute: 'thumbnail-url' })
-  thumbnailUrl = '';
-
-  @property({ type: String, attribute: 'channel-title' })
-  channelTitle = '';
-
-  @property({ type: String, attribute: 'published-at' })
-  publishedAt = '';
-
-  @property({ type: String, attribute: 'comment-count' })
-  commentCount = '0';
-
-  @property({ type: Boolean, attribute: 'is-bookmarked' })
-  isBookmarked = false;
+  constructor() {
+    super();
+    this.videoId = '';
+    this.title = '';
+    this.description = '';
+    this.thumbnailUrl = '';
+    this.channelTitle = '';
+    this.publishedAt = '';
+    this.commentCount = '0';
+    this.isBookmarked = false;
+  }
 
   /** @type {IntersectionObserver | null} */
   #thumbnailObserver = null;

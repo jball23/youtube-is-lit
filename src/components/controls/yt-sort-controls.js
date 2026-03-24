@@ -1,6 +1,5 @@
 // @ts-check
 import { LitElement, html, css } from 'lit';
-import { property } from 'lit/decorators.js';
 import { SortOrder } from '../../types/app.types.js';
 
 /**
@@ -76,9 +75,14 @@ export class YtSortControls extends LitElement {
     }
   `;
 
-  /** @type {string} */
-  @property({ type: String, attribute: 'active-sort' })
-  activeSort = SortOrder.RELEVANCE;
+  static properties = {
+    activeSort: { type: String, attribute: 'active-sort' },
+  };
+
+  constructor() {
+    super();
+    this.activeSort = SortOrder.RELEVANCE;
+  }
 
   /**
    * @typedef {{ label: string, value: string }} SortOption

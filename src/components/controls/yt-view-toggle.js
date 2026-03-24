@@ -1,6 +1,5 @@
 // @ts-check
 import { LitElement, html, css } from 'lit';
-import { property } from 'lit/decorators.js';
 import { ViewMode } from '../../types/app.types.js';
 
 /**
@@ -66,8 +65,14 @@ export class YtViewToggle extends LitElement {
     }
   `;
 
-  @property({ type: String, attribute: 'active-view' })
-  activeView = ViewMode.GRID;
+  static properties = {
+    activeView: { type: String, attribute: 'active-view' },
+  };
+
+  constructor() {
+    super();
+    this.activeView = ViewMode.GRID;
+  }
 
   render() {
     const isGrid = this.activeView === ViewMode.GRID;

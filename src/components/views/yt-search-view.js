@@ -1,6 +1,5 @@
 // @ts-check
 import { LitElement, html, css } from 'lit';
-import { state, property } from 'lit/decorators.js';
 import { ContextConsumer } from '@lit/context';
 
 import { SortOrder, ViewMode } from '../../types/app.types.js';
@@ -149,28 +148,25 @@ export class YtSearchView extends LitElement {
   // Properties (set by yt-app after reading URL state in Phase 11)
   // ---------------------------------------------------------------------------
 
-  @property({ type: String, attribute: 'initial-query' })
-  initialQuery = '';
+  static properties = {
+    initialQuery:      { type: String,  attribute: 'initial-query' },
+    initialSort:       { type: String,  attribute: 'initial-sort' },
+    initialView:       { type: String,  attribute: 'initial-view' },
+    _currentSortOrder: { state: true },
+    _currentViewMode:  { state: true },
+    _hasSearched:      { state: true },
+  };
 
-  @property({ type: String, attribute: 'initial-sort' })
-  initialSort = SortOrder.RELEVANCE;
-
-  @property({ type: String, attribute: 'initial-view' })
-  initialView = ViewMode.GRID;
-
-  // ---------------------------------------------------------------------------
-  // Internal state
-  // ---------------------------------------------------------------------------
-
-  @state()
-  _currentSortOrder = SortOrder.RELEVANCE;
-
-  @state()
-  _currentViewMode = ViewMode.GRID;
-
-  /** Tracks whether the user has initiated at least one search this session. */
-  @state()
-  _hasSearched = false;
+  constructor() {
+    super();
+    this.initialQuery = '';
+    this.initialSort = SortOrder.RELEVANCE;
+    this.initialView = ViewMode.GRID;
+    this._currentSortOrder = SortOrder.RELEVANCE;
+    this._currentViewMode = ViewMode.GRID;
+    /** Tracks whether the user has initiated at least one search this session. */
+    this._hasSearched = false;
+  }
 
   // ---------------------------------------------------------------------------
   // Controllers & context

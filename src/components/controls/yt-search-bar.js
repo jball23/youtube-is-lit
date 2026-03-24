@@ -1,6 +1,5 @@
 // @ts-check
 import { LitElement, html, css } from 'lit';
-import { property, state, query } from 'lit/decorators.js';
 
 /** @import { SearchHistoryEntry } from '../../types/app.types.js' */
 
@@ -203,25 +202,30 @@ export class YtSearchBar extends LitElement {
     .history-remove-button svg { width: 14px; height: 14px; fill: currentColor; }
   `;
 
-  @property({ type: String, attribute: 'initial-query' })
-  initialQuery = '';
+  static properties = {
+    initialQuery:        { type: String, attribute: 'initial-query' },
+    historyEntries:      { type: Array },
+    _currentInputValue:  { state: true },
+    _isDropdownOpen:     { state: true },
+    _focusedHistoryIndex:{ state: true },
+  };
 
-  /** @type {SearchHistoryEntry[]} */
-  @property({ type: Array })
-  historyEntries = [];
+  constructor() {
+    super();
+    this.initialQuery = '';
+    /** @type {SearchHistoryEntry[]} */
+    this.historyEntries = [];
+    this._currentInputValue = '';
+    this._isDropdownOpen = false;
+    this._focusedHistoryIndex = -1;
+  }
 
-  @state()
-  _currentInputValue = '';
-
-  @state()
-  _isDropdownOpen = false;
-
-  @state()
-  _focusedHistoryIndex = -1;
-
-  /** @type {HTMLInputElement | null} */
-  @query('.search-input')
-  _searchInputElement = null;
+  /** @returns {HTMLInputElement | null} */
+  get #searchInputElement() {
+    return /** @type {HTMLInputElement | null} */ (
+      this.renderRoot?.querySelector('.search-input') ?? null
+    );
+  }
 
   /** @type {number | null} */
   #debounceTimerId = null;
@@ -247,7 +251,7 @@ export class YtSearchBar extends LitElement {
    * @returns {void}
    */
   focusInput() {
-    this._searchInputElement?.focus();
+    this.#searchInputElement?.focus();
   }
 
   render() {
@@ -391,7 +395,7 @@ export class YtSearchBar extends LitElement {
     this._currentInputValue = '';
     this._isDropdownOpen = false;
     if (this.#debounceTimerId !== null) clearTimeout(this.#debounceTimerId);
-    this._searchInputElement?.focus();
+    this.#searchInputElement?.focus();
   }
 
   /** @param {string} query */
