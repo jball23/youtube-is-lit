@@ -107,7 +107,7 @@ export const AppTheme = {
  * Options passed to the YouTube search service function.
  *
  * @typedef {Object} YouTubeSearchOptions
- * @property {SortOrder[keyof SortOrder]} [sortOrder]  - How to order results. Defaults to 'relevance'.
+ * @property {string} [sortOrder]  - How to order results. Use a SortOrder constant. Defaults to 'relevance'.
  * @property {number}                     [maxResults] - Max results to return (1–50). Defaults to 12.
  * @property {string}                     [pageToken]  - Token for pagination.
  */

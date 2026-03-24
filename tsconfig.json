@@ -11,7 +11,8 @@
     "skipLibCheck": true,
     "experimentalDecorators": true,
     "useDefineForClassFields": false,
-    "allowImportingTsExtensions": false
+    "allowImportingTsExtensions": false,
+    "types": ["vite/client"]
   },
   "include": ["src/**/*.js", "vite.config.js"],
   "exclude": ["node_modules", "dist"]
