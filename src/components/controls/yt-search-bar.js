@@ -376,7 +376,7 @@ export class YtSearchBar extends LitElement {
       event.preventDefault();
       const selectedEntry = visibleEntries[this._focusedHistoryIndex];
       if (selectedEntry) this.#selectHistoryEntry(selectedEntry.query);
-    } else if (event.key === 'Escape') {
+    } else if (event.key === 'Escape' || event.key === 'Tab') {
       this._isDropdownOpen = false;
       this._focusedHistoryIndex = -1;
     }

@@ -273,6 +273,7 @@ export class YtApp extends LitElement {
           id="panel-bookmarks"
           role="tabpanel"
           aria-labelledby="tab-bookmarks"
+          tabindex="-1"
           ?hidden=${this._activeTab !== 'bookmarks'}
         >
           <yt-bookmarks-view></yt-bookmarks-view>
@@ -288,7 +289,11 @@ export class YtApp extends LitElement {
   /** @param {CustomEvent<{ tabId: string }>} event */
   #handleTabChange(event) {
     this._activeTab = event.detail.tabId;
-    this.#restorePanelFocus(event.detail.tabId);
+    if (event.detail.tabId === 'search') {
+      queueMicrotask(() => this.#focusSearchInput());
+    } else {
+      this.#focusTabPanel(event.detail.tabId);
+    }
   }
 
   #handleThemeChange() {
@@ -335,7 +340,7 @@ export class YtApp extends LitElement {
       queueMicrotask(() => this.#focusSearchInput());
     } else if (event.key === 'b' || event.key === 'B') {
       this._activeTab = 'bookmarks';
-      this.#restorePanelFocus('bookmarks');
+      this.#focusTabPanel('bookmarks');
     }
   };
 
@@ -362,19 +367,20 @@ export class YtApp extends LitElement {
   }
 
   /**
-   * Moves focus to the heading of the newly activated tab panel so keyboard
-   * and screen reader users know the view has changed.
+   * Moves focus to the tab panel element itself so keyboard and screen reader
+   * users receive confirmation that the view has changed. The panel has
+   * `tabindex="-1"` so it accepts programmatic focus without entering the
+   * natural tab order.
    *
    * @param {string} tabId
    * @returns {void}
    */
-  #restorePanelFocus(tabId) {
+  #focusTabPanel(tabId) {
     queueMicrotask(() => {
-      const panelElement = this.renderRoot.querySelector(`#panel-${tabId}`);
-      const firstHeading = /** @type {HTMLElement | null} */ (
-        panelElement?.querySelector('h2, h1, [tabindex]')
+      const panelElement = /** @type {HTMLElement | null} */ (
+        this.renderRoot.querySelector(`#panel-${tabId}`)
       );
-      firstHeading?.focus({ preventScroll: true });
+      panelElement?.focus({ preventScroll: true });
     });
   }
 

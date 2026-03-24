@@ -191,6 +191,8 @@ export class YtVideoListItem extends LitElement {
             alt=${this.title}
             width="200"
             height="112"
+            loading="lazy"
+            decoding="async"
           />
         </div>
 

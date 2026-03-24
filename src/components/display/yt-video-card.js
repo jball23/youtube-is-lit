@@ -197,6 +197,8 @@ export class YtVideoCard extends LitElement {
             alt=${this.title}
             width="320"
             height="180"
+            loading="lazy"
+            decoding="async"
           />
         </div>
 
