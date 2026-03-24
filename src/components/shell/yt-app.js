@@ -6,6 +6,7 @@ import { bookmarksContext, createInitialBookmarksContextValue } from '../../cont
 import { themeContext, createInitialThemeContextValue } from '../../context/theme-context.js';
 import { BookmarksController } from '../../controllers/bookmarks-controller.js';
 import { ThemeController } from '../../controllers/theme-controller.js';
+import { UrlStateController } from '../../controllers/url-state-controller.js';
 
 import '../controls/yt-nav-tabs.js';
 import '../controls/yt-theme-toggle.js';
@@ -156,6 +157,7 @@ export class YtApp extends LitElement {
 
   bookmarksController = new BookmarksController(this);
   themeController = new ThemeController(this);
+  urlStateController = new UrlStateController(this);
 
   // ---------------------------------------------------------------------------
   // Context providers
@@ -250,6 +252,7 @@ export class YtApp extends LitElement {
       <main
         class="app-main"
         @yt-bookmarks-clear-all=${this.#handleClearAllBookmarks}
+        @yt-search-state-change=${this.#handleSearchStateChange}
       >
         <div
           class="tab-panel"
@@ -258,7 +261,11 @@ export class YtApp extends LitElement {
           aria-labelledby="tab-search"
           ?hidden=${this._activeTab !== 'search'}
         >
-          <yt-search-view></yt-search-view>
+          <yt-search-view
+            initial-query=${this.urlStateController.searchQuery}
+            initial-sort=${this.urlStateController.sortOrder}
+            initial-view=${this.urlStateController.viewMode}
+          ></yt-search-view>
         </div>
 
         <div
@@ -290,6 +297,21 @@ export class YtApp extends LitElement {
 
   #handleClearAllBookmarks() {
     this.bookmarksController.clearAllBookmarks();
+  }
+
+  /**
+   * Syncs search UI state (query, sort, view mode) to the URL whenever
+   * `yt-search-view` reports a state change.
+   *
+   * @param {CustomEvent<{ query: string, sortOrder: string, viewMode: string }>} event
+   * @returns {void}
+   */
+  #handleSearchStateChange(event) {
+    this.urlStateController.updateUrlState({
+      searchQuery: event.detail.query,
+      sortOrder: event.detail.sortOrder,
+      viewMode: event.detail.viewMode,
+    });
   }
 
   /**
