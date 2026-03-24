@@ -98,7 +98,7 @@ export const AppTheme = {
  *
  * @typedef {Object} BookmarksContextValue
  * @property {BookmarkedVideo[]}                    bookmarkedVideos  - Current list of bookmarks.
- * @property {function(BookmarkedVideo): void}      addBookmark       - Add a video to bookmarks.
+ * @property {function(NormalizedVideo): void}       addBookmark       - Add a video to bookmarks.
  * @property {function(string): void}               removeBookmark    - Remove by videoId.
  * @property {function(string): boolean}            isVideoBookmarked - Check if videoId is bookmarked.
  */
