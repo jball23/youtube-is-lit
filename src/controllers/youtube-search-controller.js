@@ -9,7 +9,7 @@ import {
   fetchVideoStatistics,
   decodeHtmlEntities,
   YouTubeApiError,
-} from '../services/youtube-api-service.js';
+} from "../services/youtube-api-service.js";
 
 /**
  * Reactive controller that manages YouTube search state for a host element.
@@ -44,16 +44,16 @@ export class YouTubeSearchController {
   #isLoading = false;
 
   /** @type {string} */
-  #errorMessage = '';
+  #errorMessage = "";
 
   /** @type {string} */
-  #currentSearchQuery = '';
+  #currentSearchQuery = "";
 
   /** @type {string} */
-  #nextPageToken = '';
+  #nextPageToken = "";
 
   /** @type {string} */
-  #previousPageToken = '';
+  #previousPageToken = "";
 
   /** @type {YouTubeSearchOptions} */
   #currentOptions = {};
@@ -115,12 +115,12 @@ export class YouTubeSearchController {
 
   /** @returns {boolean} Whether there is a next page of results available. */
   get hasNextPage() {
-    return this.#nextPageToken !== '';
+    return this.#nextPageToken !== "";
   }
 
   /** @returns {boolean} Whether there is a previous page of results available. */
   get hasPreviousPage() {
-    return this.#previousPageToken !== '';
+    return this.#previousPageToken !== "";
   }
 
   // ---------------------------------------------------------------------------
@@ -131,8 +131,8 @@ export class YouTubeSearchController {
    * Executes a new search. Cancels any in-flight request first.
    * Resets pagination to the first page.
    *
-   * @param {string}               searchQuery - The keyword string to search for.
-   * @param {YouTubeSearchOptions} options     - Sort order and max results.
+   * @param {string} searchQuery - The keyword string to search for.
+   * @param {YouTubeSearchOptions} options - Sort order and max results.
    * @returns {Promise<void>}
    */
   async search(searchQuery, options = {}) {
@@ -177,11 +177,11 @@ export class YouTubeSearchController {
   clearResults() {
     this.#cancelActiveRequest();
     this.#normalizedResults = [];
-    this.#errorMessage = '';
+    this.#errorMessage = "";
     this.#isLoading = false;
-    this.#nextPageToken = '';
-    this.#previousPageToken = '';
-    this.#currentSearchQuery = '';
+    this.#nextPageToken = "";
+    this.#previousPageToken = "";
+    this.#currentSearchQuery = "";
     this.#host.requestUpdate();
   }
 
@@ -203,37 +203,42 @@ export class YouTubeSearchController {
     const abortSignal = this.#activeAbortController.signal;
 
     this.#isLoading = true;
-    this.#errorMessage = '';
+    this.#errorMessage = "";
     this.#host.requestUpdate();
 
     try {
-      const searchResponse = await searchVideos(searchQuery, options, abortSignal);
+      const searchResponse = await searchVideos(
+        searchQuery,
+        options,
+        abortSignal,
+      );
 
       const videoIds = searchResponse.items
-        .filter((item) => item.id.kind === 'youtube#video')
+        .filter((item) => item.id.kind === "youtube#video")
         .map((item) => item.id.videoId);
 
-      const statisticsResponse = videoIds.length > 0
-        ? await fetchVideoStatistics(videoIds, abortSignal)
-        : { items: [] };
+      const statisticsResponse =
+        videoIds.length > 0
+          ? await fetchVideoStatistics(videoIds, abortSignal)
+          : { items: [] };
 
       this.#normalizedResults = this.#normalizeResults(
         searchResponse.items,
         statisticsResponse.items,
       );
-      this.#nextPageToken = searchResponse.nextPageToken ?? '';
-      this.#previousPageToken = searchResponse.prevPageToken ?? '';
-      this.#errorMessage = '';
+      this.#nextPageToken = searchResponse.nextPageToken ?? "";
+      this.#previousPageToken = searchResponse.prevPageToken ?? "";
+      this.#errorMessage = "";
     } catch (error) {
       // AbortError is expected when a newer search cancels this one — not an error.
-      if (error instanceof DOMException && error.name === 'AbortError') {
+      if (error instanceof DOMException && error.name === "AbortError") {
         return;
       }
       if (error instanceof YouTubeApiError) {
         this.#errorMessage = error.message;
       } else {
-        this.#errorMessage = 'An unexpected error occurred. Please try again.';
-        console.error('[YouTubeSearchController] Unexpected error:', error);
+        this.#errorMessage = "An unexpected error occurred. Please try again.";
+        console.error("[YouTubeSearchController] Unexpected error:", error);
       }
       this.#normalizedResults = [];
     } finally {
@@ -256,14 +261,14 @@ export class YouTubeSearchController {
     );
 
     return searchItems
-      .filter((item) => item.id.kind === 'youtube#video')
+      .filter((item) => item.id.kind === "youtube#video")
       .map((item) => {
         const statistics = statisticsMap.get(item.id.videoId);
         const thumbnailUrl =
           item.snippet.thumbnails.high?.url ??
           item.snippet.thumbnails.medium?.url ??
           item.snippet.thumbnails.default?.url ??
-          '';
+          "";
 
         return {
           videoId: item.id.videoId,
@@ -272,7 +277,7 @@ export class YouTubeSearchController {
           thumbnailUrl,
           channelTitle: item.snippet.channelTitle,
           publishedAt: item.snippet.publishedAt,
-          commentCount: statistics?.commentCount ?? '0',
+          commentCount: statistics?.commentCount ?? "0",
           isBookmarked: false, // Enriched by the view layer via BookmarksContext.
         };
       });

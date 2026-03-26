@@ -29,6 +29,7 @@ export class YtVideoGrid extends LitElement {
     .results-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(var(--yt-grid-column-min-width, 280px), 1fr));
+      grid-auto-rows: 1fr;
       gap: var(--yt-space-md);
     }
 
