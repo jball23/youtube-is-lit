@@ -50,7 +50,7 @@ A YouTube Data API v3 key is required. Enable the **YouTube Data API v3** in the
 |---|---|---|
 | Build | Vite 8 | Zero-config, instant HMR, native ESM |
 | UI | Lit 3 | Tiny (~6 kB), standards-based Web Components |
-| Language | JavaScript + JSDoc | Matches Jack Henry's workflow; full IDE type safety via `checkJs` |
+| Language | JavaScript + JSDoc | Full IDE type safety via `checkJs` |
 | State | Lit Context + Reactive Controllers | No external library; patterns are idiomatic Lit |
 | Styling | CSS Custom Properties + Shadow DOM | Theme switching without a CSS-in-JS runtime |
 
