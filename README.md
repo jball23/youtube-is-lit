@@ -1,4 +1,4 @@
-# YT Search — Jack Henry Interview Demo
+# YT Search
 
 A YouTube video search module built with **Vite 8** and **Lit 3**. Search YouTube, sort results, toggle grid/list view, bookmark videos for later, and switch themes — all persisted across sessions and deep-linkable via URL params.
 
